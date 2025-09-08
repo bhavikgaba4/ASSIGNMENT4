@@ -1,0 +1,54 @@
+#include<iostream>
+#include<queue>
+using namespace std;
+class stack{
+    queue<int>q1;
+    queue<int>q2;
+    public:
+    stack(){}
+    void push(int value){
+        if(q1.size()==0){
+            q1.push(value);
+            return;
+        }
+        else{
+            while(q1.size()>0){
+                q2.push(q1.front());
+                q1.pop();
+            }
+            q1.push(value);
+            while(q2.size()>0){
+                q1.push(q2.front());
+                q2.pop();
+            }
+        }
+    }
+    void pop(){
+        if(q1.size()==0){cout<<"STACK OVERFLOW"; 
+        return;}
+        else{
+            q1.pop();
+        }
+    }
+    void top(){
+        if(q1.size()==0){cout<<"STACK OVERFLOW";
+         return;}
+        else{
+            cout<<q1.front();
+        }
+    }
+    int size(){
+        if(q1.size()==0)return -1;
+    }
+};
+int main(){
+stack st;
+st.push(1);
+st.push(20);
+st.push(30);
+st.push(40);
+st.pop();
+st.top();
+
+
+}
